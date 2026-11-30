@@ -54,7 +54,7 @@ return [
   'Let\'s go!' => 'Andiamo!',
   'Link to page...' => 'Link alla pagina...',
   'Module name' => 'Nome del modulo',
-  'More actions' => '',
+  'More actions' => 'Altre azioni',
   'New page' => 'Nuova pagina',
   'New page title' => 'Titolo nuova pagina',
   'No wiki pages found.' => '',
