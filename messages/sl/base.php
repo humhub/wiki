@@ -17,7 +17,7 @@ return [
   'Are you really sure? All existing category page assignments will be removed!' => '',
   'Back' => 'Nazaj',
   'Back to page' => '',
-  'Cancel' => 'Odpovej',
+  'Cancel' => 'Prekliči',
   'Child page cannot be used as parent page!' => '',
   'Choose a Wiki Page' => '',
   'Compare changes' => '',
