@@ -241,22 +241,47 @@ class PageEditForm extends Model
         }
 
         return WikiPage::getDb()->transaction(function ($db) {
-            if ($this->page->save()) {
-                $this->revision->wiki_page_id = $this->page->id;
+            $saved = $this->page->isNewRecord
+                ? $this->saveNewPage()
+                : $this->page->save() && $this->saveRevision();
 
-                if ($this->revision->save()) {
-                    $this->page->fileManager->attach(Yii::$app->request->post('fileList'));
-
-                    // Permission to create new topics is checked inside Topic::attach()
-                    Topic::attach($this->page->content, $this->topics);
-
-                    WikiRichText::postProcess($this->revision->content, $this->page);
-                    return true;
-                }
+            if (!$saved) {
+                $db->getTransaction()->rollBack();
             }
 
-            return false;
+            return $saved;
         });
+    }
+
+    private function saveNewPage(): bool
+    {
+        $revisionSaved = false;
+        // The core collects mentions during insert and dispatches the new-content notification when insert returns.
+        $saveInitialRevision = function () use (&$revisionSaved): void {
+            $revisionSaved = $this->saveRevision();
+        };
+        $this->page->on(WikiPage::EVENT_AFTER_INSERT, $saveInitialRevision);
+        try {
+            return $this->page->save() && $revisionSaved;
+        } finally {
+            $this->page->off(WikiPage::EVENT_AFTER_INSERT, $saveInitialRevision);
+        }
+    }
+
+    private function saveRevision(): bool
+    {
+        $this->revision->wiki_page_id = $this->page->id;
+        if (!$this->revision->save()) {
+            return false;
+        }
+
+        $this->page->fileManager->attach(Yii::$app->request->post('fileList'));
+
+        // Permission to create new topics is checked inside Topic::attach()
+        Topic::attach($this->page->content, $this->topics);
+
+        WikiRichText::postProcess($this->revision->content, $this->page);
+        return true;
     }
 
     /**

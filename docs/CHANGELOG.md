@@ -17,6 +17,7 @@ Changelog
 - Enh: Tabler icons instead of Font Awesome in PHP, JS, SCSS and tests, the folding of the page tree works with them
 - Fix: The page menu used the removed `MoveContentLink::preventRender()`, the "Edit Page" entry is a `MenuLink` now
 - Enh: The edit activity is sent by `WikiPageEditedActivity::send()` instead of the deprecated `ActivityManager::dispatch()`
+- Fix: Space subscribers mentioned in a new Wiki page receive one notification for the mention
 
 2.6.5 (November 6, 2026)
 ------------------------
