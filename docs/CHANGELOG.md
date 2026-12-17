@@ -1,8 +1,8 @@
 Changelog
 =========
 
-2.6.7 (Unreleased)
-------------------
+2.6.7 (December 17, 2026)
+-------------------------
 - Fix: Parsing the links of a page also takes linear time on a text with many links that are not closed
 
 2.6.6 (December 17, 2026)
