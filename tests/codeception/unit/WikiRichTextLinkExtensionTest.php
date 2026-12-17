@@ -43,6 +43,9 @@ class WikiRichTextLinkExtensionTest extends HumHubDbTestCase
             // Unclosed links
             '[a](' . str_repeat('a', 130000),
             '[a](b ' . str_repeat('a', 130000),
+            // Many links that are not closed, and a ")" at the end
+            str_repeat('[](', 60000) . ' "x"x)',
+            str_repeat('[](wiki:', 30000) . ' "x"x)',
         ];
 
         foreach ($texts as $text) {

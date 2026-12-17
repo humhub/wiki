@@ -1,6 +1,10 @@
 Changelog
 =========
 
+2.6.7 (Unreleased)
+------------------
+- Fix: Parsing the links of a page also takes linear time on a text with many links that are not closed
+
 2.6.6 (December 17, 2026)
 -------------------------
 - Fix #454: Wiki header layout: search spacing and icon, right-aligned "Create page"; Minimum sidebar column width; "Last Edited" hidden on index below xl
