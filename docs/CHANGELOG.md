@@ -1,8 +1,8 @@
 Changelog
 =========
 
-2.6.6 (Unreleased)
-------------------
+2.6.6 (December 17, 2026)
+-------------------------
 - Fix #454: Wiki header layout: search spacing and icon, right-aligned "Create page"; Minimum sidebar column width; "Last Edited" hidden on index below xl
 - Fix: Enterprise theme sidebar on lg screens behaves like on md (index/last edited toggle instead of stacked panels)
 - Fix: Parsing the links of a page takes linear time on any text (as in the core 1.19.6)
