@@ -76,7 +76,10 @@ class WikiRichTextLinkExtension extends RichTextLinkExtension
      */
     private static function getLinkPattern()
     {
-        return '/(?<!\\\\)\[([^\]]*)\]\(([^\)\s]*)(?:\s")?([^\)"]*)?(?:")?\)/is';
+        // Linear time on any text, like the core's link pattern: <text> ends at an unescaped "[" (the link starts
+        // at the last one, as in the browser), and <page> does not give back characters, which <title> would only
+        // scan again
+        return '/(?<!\\\\)\[((?:\\\\\[|[^\[\]])*+)\]\(([^\)\s]*+)(?:\s")?([^\)"]*)?(?:")?\)/is';
     }
 
     private function toWikiLink($isEdit, $label, $page, $title = null, $anchor = null)
