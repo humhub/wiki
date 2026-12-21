@@ -18,6 +18,7 @@ Changelog
 - Fix: The page menu used the removed `MoveContentLink::preventRender()`, the "Edit Page" entry is a `MenuLink` now
 - Enh: The edit activity is sent by `WikiPageEditedActivity::send()` instead of the deprecated `ActivityManager::dispatch()`
 - Fix: Space subscribers mentioned in a new Wiki page receive one notification for the mention
+- Fix: Update acceptance test selectors for compatibility with Symfony CSS Selector 7.4.26
 
 2.6.5 (November 6, 2026)
 ------------------------
