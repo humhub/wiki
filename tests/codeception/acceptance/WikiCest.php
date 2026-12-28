@@ -165,7 +165,7 @@ class WikiCest
         $I->waitForText('Single Edit pages permission', 15);
 
         $I->amGoingTo('check admin(with permission "Administer pages") can edit and delete the Wiki Page');
-        $I->click('.preferences .dropdown-toggle', 'div[data-stream-entry]:nth-of-type(1)');
+        $I->click('.preferences .btn', 'div[data-stream-entry]:nth-of-type(1)');
         $I->waitForText('Edit', 15, '.dropdown-menu.show');
         $I->see('Delete', '.dropdown-menu.show');
         $I->see('Topics', '.dropdown-menu.show');
@@ -177,7 +177,7 @@ class WikiCest
         $I->amUser2(true);
         $I->amOnSpace1();
         $I->waitForText('Single Edit pages permission');
-        $I->click('.preferences .dropdown-toggle', 'div[data-stream-entry]:nth-of-type(1)');
+        $I->click('.preferences .btn', 'div[data-stream-entry]:nth-of-type(1)');
         $I->waitForText('Edit', 15, '.dropdown-menu.show');
         $I->dontSee('Delete', '.dropdown-menu.show');
         $I->dontSee('Topics', '.dropdown-menu.show');

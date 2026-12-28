@@ -3,6 +3,7 @@ Changelog
 
 2.7.0 (Unreleased)
 ------------------
+- Enh: The acceptance tests find the ⋮ button of posts and comments by its new markup (humhub/humhub#9027)
 - Enh: The page editor keeps a draft backup of the unsaved text, restored after a reload or a click away (humhub/humhub@06772b7ff4)
 - Fix: The search field and the editor's title and topics fields have a name for screen readers
 - Enh: Cards instead of Bootstrap 3 panels, sizes in rem and the text styles of the core 1.20 (humhub/humhub#8777)
