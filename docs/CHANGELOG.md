@@ -1,6 +1,10 @@
 Changelog
 =========
 
+2.6.8 (Unreleased)
+------------------
+- Enh: Automated code refactoring for HumHub 1.19 using Rector
+
 2.6.7 (December 17, 2026)
 -------------------------
 - Fix: Parsing the links of a page also takes linear time on a text with many links that are not closed

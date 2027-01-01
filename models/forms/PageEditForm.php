@@ -86,7 +86,7 @@ class PageEditForm extends Model
             return;
         }
 
-        if ($this->confirmOverwriting || $this->$attribute == $this->getLatestRevisionNumber()) {
+        if ($this->confirmOverwriting || $this->{$attribute} == $this->getLatestRevisionNumber()) {
             return;
         }
 
